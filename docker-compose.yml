@@ -1,0 +1,14 @@
+services:
+  matrix-service:
+    build: .
+    container_name: matrix2claudecode-buffer
+    network_mode: host
+    environment:
+      - MATRIX_HOMESERVER=${MATRIX_HOMESERVER}
+      - MATRIX_ACCESS_TOKEN=${MATRIX_ACCESS_TOKEN}
+      - MATRIX_BOT_USER_ID=${MATRIX_BOT_USER_ID}
+      - MATRIX_ROOM_IDS=${MATRIX_ROOM_IDS}
+      - BUFFER_URL=${BUFFER_URL}
+      - BUFFER_USER=${BUFFER_USER}
+      - BUFFER_PASS=${BUFFER_PASS}
+    restart: unless-stopped
